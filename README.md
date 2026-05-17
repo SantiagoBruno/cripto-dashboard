@@ -1,62 +1,64 @@
 # Crypto Dashboard
 
-Dashboard de criptomoedas construído com Next.js 14 + TypeScript. Consome a [API pública do CoinGecko](https://docs.coingecko.com/reference/introduction) sem necessidade de chave.
+A study project to explore **Next.js** (App Router, Server Components, SSR) and **Vitest** (unit and component testing with React Testing Library).
 
-## Funcionalidades
+The application domain is a crypto dashboard that consumes the [CoinGecko public API](https://docs.coingecko.com/reference/introduction) — no API key required.
 
-- Tabela com as top 50 moedas por market cap (preço, variação 24h, volume)
-- Busca e ordenação via URL search params
-- Cards com resumo global: total market cap, volume 24h, dominância do BTC
-- Página de detalhe com gráfico histórico de preço (Recharts)
+## Features
+
+- Table with the top 50 coins by market cap (price, 24h change, volume)
+- Search and sorting via URL search params
+- Global summary cards: total market cap, 24h volume, BTC dominance
+- Detail page with a historical price chart (Recharts)
 
 ## Stack
 
 - [Next.js 16](https://nextjs.org) — App Router, Server Components, SSR
 - [TypeScript](https://www.typescriptlang.org)
 - [Tailwind CSS](https://tailwindcss.com)
-- [Recharts](https://recharts.org) — gráfico de preço histórico
-- [Vitest](https://vitest.dev) + [React Testing Library](https://testing-library.com) — testes automatizados
+- [Recharts](https://recharts.org) — historical price chart
+- [Vitest](https://vitest.dev) + [React Testing Library](https://testing-library.com) — automated tests
 
-## Instalação
+## Installation
 
 ```bash
 npm install
 ```
 
-## Comandos
+## Commands
 
 ```bash
-npm run dev           # servidor de desenvolvimento em localhost:3000
-npm run build         # build de produção
-npm run start         # servidor de produção
+npm run dev           # start dev server at localhost:3000
+npm run build         # production build
+npm run start         # start production server
 npm run lint          # ESLint
-npm run type-check    # checagem de tipos sem emitir arquivos
-npm run test          # Vitest em modo watch
+npm run type-check    # type check without emitting files
+npm run test          # Vitest in watch mode
 npm run test:run      # Vitest one-shot
-npm run test:coverage # Vitest com relatório de cobertura (v8)
+npm run test:coverage # Vitest with v8 coverage report
 ```
 
-## Estrutura
+## Structure
 
 ```
 src/
   app/
-    page.tsx              # home — busca as top 50 moedas (Server Component)
-    coins/[id]/page.tsx   # detalhe da moeda (Server Component)
+    page.tsx              # home — fetches top 50 coins (Server Component)
+    coins/[id]/page.tsx   # coin detail page (Server Component)
   components/
-    CoinTable.tsx         # tabela com ordenação
-    CoinTableFilters.tsx  # busca e controles de sort (Client Component)
-    PriceChart.tsx        # gráfico de preço histórico (Client Component)
-    SummaryCards.tsx      # cards de resumo global
+    CoinTable.tsx         # table with sorting
+    CoinTableFilters.tsx  # search and sort controls (Client Component)
+    PriceChart.tsx        # historical price chart (Client Component)
+    SummaryCards.tsx      # global summary cards
   lib/
-    api.ts                # funções de fetch para o CoinGecko
-    formatters.ts         # helpers de formatação (moeda, percentual, compacto)
+    api.ts                # CoinGecko fetch functions
+    formatters.ts         # formatting helpers (currency, percent, compact)
   types/
-    coin.ts               # interfaces TypeScript compartilhadas
+    coin.ts               # shared TypeScript interfaces
 ```
 
-## Testes
+## Tests
 
-41 testes cobrindo `lib/formatters`, `lib/api`, `CoinTable`, `CoinTableFilters` e `SummaryCards`. O relatório HTML de cobertura é gerado em `coverage/` ao rodar `npm run test:coverage`.
+41 tests covering `lib/formatters`, `lib/api`, `CoinTable`, `CoinTableFilters`, and `SummaryCards`. An HTML coverage report is generated under `coverage/` when running `npm run test:coverage`.
 
-`PriceChart` não possui testes unitários pois o `ResponsiveContainer` do Recharts depende de APIs de layout (`ResizeObserver`, `getBoundingClientRect`) não implementadas pelo jsdom.
+`PriceChart` has no unit tests because `ResponsiveContainer` from Recharts relies on layout APIs (`ResizeObserver`, `getBoundingClientRect`) that jsdom does not implement.
