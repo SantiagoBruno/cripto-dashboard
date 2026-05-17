@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "statusMessage": "ESLint...",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.tool_input.file_path // empty'); echo \"$file\" | grep -qE '\\.(ts|tsx)$' || exit 0; dir=$(dirname \"$file\"); while [ \"$dir\" != \"/\" ] && [ ! -f \"$dir/package.json\" ]; do dir=$(dirname \"$dir\"); done; [ -f \"$dir/package.json\" ] || exit 0; cd \"$dir\" && ./node_modules/.bin/eslint \"$file\""
+          },
+          {
+            "type": "command",
+            "statusMessage": "TypeScript check...",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.tool_input.file_path // empty'); echo \"$file\" | grep -qE '\\.(ts|tsx)$' || exit 0; dir=$(dirname \"$file\"); while [ \"$dir\" != \"/\" ] && [ ! -f \"$dir/tsconfig.json\" ]; do dir=$(dirname \"$dir\"); done; [ -f \"$dir/tsconfig.json\" ] || exit 0; cd \"$dir\" && ./node_modules/.bin/tsc --noEmit"
+          },
+          {
+            "type": "command",
+            "statusMessage": "Prettier...",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.tool_input.file_path // empty'); echo \"$file\" | grep -qE '\\.(ts|tsx)$' || exit 0; dir=$(dirname \"$file\"); while [ \"$dir\" != \"/\" ] && [ ! -f \"$dir/package.json\" ]; do dir=$(dirname \"$dir\"); done; [ -f \"$dir/package.json\" ] || exit 0; cd \"$dir\" && ./node_modules/.bin/prettier --write \"$file\""
+          },
+          {
+            "type": "command",
+            "statusMessage": "Jest...",
+            "command": "input=$(cat); file=$(echo \"$input\" | jq -r '.tool_input.file_path // empty'); echo \"$file\" | grep -qE '\\.(ts|tsx)$' || exit 0; dir=$(dirname \"$file\"); while [ \"$dir\" != \"/\" ] && [ ! -f \"$dir/package.json\" ]; do dir=$(dirname \"$dir\"); done; [ -f \"$dir/package.json\" ] || exit 0; cd \"$dir\" && ./node_modules/.bin/jest --findRelatedTests \"$file\" --passWithNoTests"
+          }
+        ]
+      }
+    ]
+  }
+}
